@@ -1,0 +1,19 @@
+<%- include("../partials/header") %>
+
+<%- include("../partials/resource-docs", {
+    resourceName: "products",
+    singularName: "product",
+    description: "Explore products using our REST API.",
+    createExample: {
+        title: "Wireless Headphones",
+        price: 49.99,
+        category: "electronics",
+        stock: 20
+    },
+    updateExample: {
+        price: 39.99,
+        stock: 15
+    }
+}) %>
+
+<%- include("../partials/footer") %>

@@ -1,0 +1,115 @@
+<%- include("../partials/header") %>
+
+<main>
+
+    <section class="hero container">
+
+        <p class="eyebrow">
+            FREE REST API FOR DEVELOPERS
+        </p>
+
+        <h1>
+            Build faster with
+            <span>realistic dummy data.</span>
+        </h1>
+
+        <p class="hero-description">
+            A ready-to-use REST API for development,
+            testing and prototyping. Explore products,
+            posts, users and recipes in one place.
+        </p>
+
+        <div class="hero-actions">
+            <a href="/docs" class="btn">
+                Read Documentation
+            </a>
+
+            <a href="#try-api" class="btn btn-outline">
+                Try API
+            </a>
+        </div>
+
+    </section>
+
+    <section class="resources-section">
+
+        <div class="container">
+
+            <h2 class="section-title">
+                Explore Resources
+            </h2>
+
+            <p class="section-description">
+                Everything you need to build and test
+                your next application.
+            </p>
+
+            <div class="resource-grid">
+
+                <% const resources = [
+                    {
+                        name: "Products",
+                        description: "Explore product catalogs, prices and categories."
+                    },
+                    {
+                        name: "Posts",
+                        description: "Access posts, content, tags and reactions."
+                    },
+                    {
+                        name: "Users",
+                        description: "Retrieve realistic user information."
+                    },
+                    {
+                        name: "Recipes",
+                        description: "Discover recipes, ingredients and instructions."
+                    }
+                ]; %>
+
+                <% resources.forEach(resource => { %>
+
+                    <article class="resource-card">
+
+                        <span class="resource-label">
+                            REST API
+                        </span>
+
+                        <h3><%= resource.name %></h3>
+
+                        <p><%= resource.description %></p>
+
+                        <a href="/docs/<%= resource.name.toLowerCase() %>">
+                            View documentation &rarr;
+                        </a>
+
+                    </article>
+
+                <% }); %>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="try-section container" id="try-api">
+
+        <h2>Try it yourself</h2>
+
+        <p>Send a request and explore the live API response.</p>
+
+        <pre><code>fetch('/api/products?limit=3')
+    .then(res => res.json())
+    .then(console.log);</code></pre>
+
+        <button class="btn try-api"
+                data-url="/api/products?limit=3">
+            Run Request
+        </button>
+
+        <pre class="api-result" hidden></pre>
+
+    </section>
+
+</main>
+
+<%- include("../partials/footer") %>

@@ -1,0 +1,24 @@
+<%- include("../partials/header") %>
+
+<%- include("../partials/resource-docs", {
+    resourceName: "recipes",
+    singularName: "recipe",
+    description: "Explore recipes, ingredients and cooking instructions.",
+    createExample: {
+        name: "Chicken Pasta",
+        ingredients: ["Chicken", "Pasta", "Cream"],
+        instructions: ["Boil pasta", "Cook chicken", "Mix"],
+        prepTimeMinutes: 10,
+        cookTimeMinutes: 20,
+        servings: 2,
+        difficulty: "Easy",
+        cuisine: "Italian",
+        userId: 1
+    },
+    updateExample: {
+        servings: 4,
+        cookTimeMinutes: 25
+    }
+}) %>
+
+<%- include("../partials/footer") %>

@@ -1,0 +1,118 @@
+<main class="docs-layout container">
+
+    <aside class="docs-sidebar">
+
+        <h3>Documentation</h3>
+
+        <a href="/docs">Introduction</a>
+
+        <% const resources = [
+            "Products",
+            "Posts",
+            "Users",
+            "Recipes"
+        ]; %>
+
+        <% resources.forEach(resource => { %>
+
+            <a href="/docs/<%= resource.toLowerCase() %>"
+               class="<%= title === resource ? 'active' : '' %>">
+
+                <%= resource %>
+
+            </a>
+
+        <% }); %>
+
+    </aside>
+
+    <article class="docs-content">
+
+        <h1><%= title %></h1>
+
+        <p><%= description %></p>
+
+        <section class="doc-section">
+
+            <h2>Get all <%= resourceName %></h2>
+
+            <div class="endpoint">
+                GET /api/<%= resourceName %>
+            </div>
+
+            <pre><code>fetch('/api/<%= resourceName %>')
+    .then(res => res.json())
+    .then(console.log);</code></pre>
+
+            <button class="btn try-api"
+                    data-url="/api/<%= resourceName %>?limit=3">
+                Try API
+            </button>
+
+            <pre class="api-result" hidden></pre>
+
+        </section>
+
+        <section class="doc-section">
+
+            <h2>Get a single <%= singularName %></h2>
+
+            <div class="endpoint">
+                GET /api/<%= resourceName %>/:id
+            </div>
+
+            <p>Replace :id with a valid MongoDB ObjectId.</p>
+
+        </section>
+
+        <section class="doc-section">
+
+            <h2>Pagination</h2>
+
+            <div class="endpoint">
+                GET /api/<%= resourceName %>?limit=5&amp;skip=10
+            </div>
+
+            <p>Use limit and skip to control results.</p>
+
+        </section>
+
+        <section class="doc-section">
+
+            <h2>Add a <%= singularName %></h2>
+
+            <div class="endpoint">
+                POST /api/<%= resourceName %>
+            </div>
+
+            <pre><code><%= JSON.stringify(createExample, null, 2) %></code></pre>
+
+        </section>
+
+        <section class="doc-section">
+
+            <h2>Update a <%= singularName %></h2>
+
+            <div class="endpoint">
+                PATCH /api/<%= resourceName %>/:id
+            </div>
+
+            <pre><code><%= JSON.stringify(updateExample, null, 2) %></code></pre>
+
+        </section>
+
+        <section class="doc-section">
+
+            <h2>Delete a <%= singularName %></h2>
+
+            <div class="endpoint">
+                DELETE /api/<%= resourceName %>/:id
+            </div>
+
+            <p>Deletes the selected record from the database.</p>
+
+        </section>
+
+    </article>
+
+</main>

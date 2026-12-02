@@ -1,0 +1,18 @@
+<%- include("../partials/header") %>
+
+<%- include("../partials/resource-docs", {
+    resourceName: "posts",
+    singularName: "post",
+    description: "Retrieve and manage posts using our REST API.",
+    createExample: {
+        title: "My New Post",
+        body: "This is an example post.",
+        tags: ["technology"],
+        userId: 1
+    },
+    updateExample: {
+        title: "Updated Post"
+    }
+}) %>
+
+<%- include("../partials/footer") %>

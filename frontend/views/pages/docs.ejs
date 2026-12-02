@@ -1,0 +1,154 @@
+<%- include("../partials/header") %>
+
+<main class="docs-layout container">
+
+    <aside class="docs-sidebar">
+
+        <h3>Documentation</h3>
+
+        <a href="/docs" class="active">Introduction</a>
+        <a href="/docs/products">Products</a>
+        <a href="/docs/posts">Posts</a>
+        <a href="/docs/users">Users</a>
+        <a href="/docs/recipes">Recipes</a>
+
+    </aside>
+
+    <article class="docs-content">
+
+        <h1>API Documentation</h1>
+
+        <p>
+            Welcome to the DummyJSON Clone API.
+            Explore our endpoints and learn how to
+            integrate them into your applications.
+        </p>
+
+        <section class="doc-section">
+
+            <h2>Getting Started</h2>
+
+            <p>
+                Send HTTP requests to the API endpoints
+                to retrieve or manage data.
+            </p>
+
+            <pre><code>fetch('/api/products')
+    .then(res => res.json())
+    .then(console.log);</code></pre>
+
+        </section>
+
+        <section class="doc-section">
+
+            <h2>Available Resources</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Resource</th>
+                            <th>Endpoint</th>
+                            <th>Documentation</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <% const resources = [
+                            "products",
+                            "posts",
+                            "users",
+                            "recipes"
+                        ]; %>
+
+                        <% resources.forEach(resource => { %>
+
+                            <tr>
+                                <td><%= resource %></td>
+
+                                <td>
+                                    <a href="/api/<%= resource %>">
+                                        /api/<%= resource %>
+                                    </a>
+                                </td>
+
+                                <td>
+                                    <a href="/docs/<%= resource %>">
+                                        View Docs
+                                    </a>
+                                </td>
+                            </tr>
+
+                        <% }); %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <section class="doc-section">
+
+            <h2>HTTP Methods</h2>
+
+            <ul class="feature-list">
+                <li><strong>GET:</strong> Retrieve data.</li>
+                <li><strong>POST:</strong> Create a record.</li>
+                <li><strong>PATCH:</strong> Update a record.</li>
+                <li><strong>DELETE:</strong> Remove a record.</li>
+            </ul>
+
+        </section>
+
+        <section class="doc-section">
+
+            <h2>Pagination</h2>
+
+            <div class="endpoint">
+                GET /api/products?limit=5&amp;skip=10
+            </div>
+
+            <p>
+                The default limit is 30.
+                Use limit=0 to retrieve all records.
+            </p>
+
+        </section>
+
+        <section class="doc-section">
+
+            <h2>Response Status Codes</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Status</th>
+                            <th>Meaning</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>200</td><td>Success</td></tr>
+                        <tr><td>201</td><td>Created</td></tr>
+                        <tr><td>400</td><td>Bad Request</td></tr>
+                        <tr><td>404</td><td>Not Found</td></tr>
+                        <tr><td>409</td><td>Conflict</td></tr>
+                        <tr><td>500</td><td>Server Error</td></tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </article>
+
+</main>
+
+<%- include("../partials/footer") %>

@@ -1,0 +1,19 @@
+<%- include("../partials/header") %>
+
+<%- include("../partials/resource-docs", {
+    resourceName: "users",
+    singularName: "user",
+    description: "Retrieve and manage user information.",
+    createExample: {
+        firstName: "Test",
+        lastName: "User",
+        age: 25,
+        gender: "female",
+        email: "testuser@example.com"
+    },
+    updateExample: {
+        age: 28
+    }
+}) %>
+
+<%- include("../partials/footer") %>
