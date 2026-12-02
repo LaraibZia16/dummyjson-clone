@@ -82,6 +82,15 @@ app.get("/docs/recipes", (req, res) => {
 
 app.use("/api", protectWrites);
 
+app.use("/api", async (req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (error) {
+        next(error);
+    }
+});
+
 // API routes
 app.use("/api/products", productRoutes);
 app.use("/api/posts", postRoutes);
@@ -107,70 +116,8 @@ async function startServer() {
     }
 }
 
-startServer();
-
-export async function createPost(req, res) {
-    try {
-        const { title, body, tags, userId } = req.body || {};
-
-        if (
-            typeof title !== "string" ||
-            !title.trim() ||
-            typeof body !== "string" ||
-            !body.trim() ||
-            !Array.isArray(tags) ||
-            !tags.every(tag =>
-                typeof tag === "string" && tag.trim()
-            ) ||
-            !Number.isSafeInteger(userId) ||
-            userId <= 0
-        ) {
-            return res.status(400).json({
-                message: "Invalid or missing post fields"
-            });
-        }
-
-        const db = getDB();
-
-        const user = await db.collection("users").findOne({
-            id: userId
-        });
-
-        if (!user) {
-            return res.status(400).json({
-                message: "User not found"
-            });
-        }
-
-        const newPost = {
-            title: title.trim(),
-            body: body.trim(),
-            tags: tags.map(tag => tag.trim()),
-            userId: userId,
-            reactions: {
-                likes: 0,
-                dislikes: 0
-            },
-            views: 0
-        };
-
-        const result = await db
-            .collection("posts")
-            .insertOne(newPost);
-
-        res.status(201).json({
-            message: "Post created successfully",
-            post: {
-                ...newPost,
-                _id: result.insertedId
-            }
-        });
-
-    } catch (error) {
-        console.error("Error creating post:", error.message);
-
-        res.status(500).json({
-            message: "Failed to create post"
-        });
-    }
+if (!process.env.VERCEL) {
+    startServer();
 }
+
+export default app;
